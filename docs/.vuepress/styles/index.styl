@@ -39,6 +39,13 @@ body {
   top: 8.5rem;
 }
 
+.theme-container .page {
+  padding-top: 9rem !important;
+}
+
+.theme-container .sidebar {
+  top: 9rem !important;
+}
 .theme-container .navbar .logo {
   height: auto !important;
   max-height: 2.5rem;  /* regola tu la misura */
@@ -271,6 +278,19 @@ body {
   display: flex;
   justify-content: center;
   gap: 10px; /* spazio tra pulsanti */
+}
+
+/* Assicura che la navbar non tagli il contenuto */
+.theme-container .navbar {
+  overflow: visible !important;
+  z-index: 1000 !important;
+}
+
+/* Porta in primo piano il menu a tendina */
+.nav-dropdown {
+  position: absolute !important;
+  z-index: 9999 !important;
+  overflow: visible !important;
 }
 
 

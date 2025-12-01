@@ -1,23 +1,23 @@
-<!-- This component is modeled on theme/components/NavLinks.vue but using custom Entando version config -->
 <template>
-  <div class="entando-version-links">
-    <span class="version-wrapper" v-if="version">Version {{version}}</span>
+  <div class="entando-version-links" v-if="ready">
+    <span class="version-wrapper" v-if="version">Version {{ version }}</span>
     <div
-        v-for="item in links"
-        :key="item.link"
-        class="nav-item"
+      v-for="item in links"
+      :key="item.link"
+      class="nav-item"
     >
       <DropdownLink
-          v-if="item.type === 'links'"
-          :item="item"
+        v-if="item.type === 'links'"
+        :item="item"
       />
       <NavLink
-          v-else
-          :item="item"
+        v-else
+        :item="item"
       />
     </div>
   </div>
 </template>
+
 <script>
 import DropdownLink from '@theme/components/DropdownLink.vue'
 import NavLink from '@theme/components/NavLink.vue'
@@ -30,36 +30,82 @@ export default {
     DropdownLink
   },
 
+  data() {
+    return {
+      ready: false
+    }
+  },
+
+  mounted() {
+    // assicurati di mostrare il componente solo dopo il primo paint
+    this.$nextTick(() => {
+      this.ready = true
+    })
+  },
+
+  watch: {
+    // quando cambia la route, ricalcola in sicurezza dopo che Vue ha aggiornato il DOM
+    '$route'() {
+      this.ready = false
+      this.$nextTick(() => {
+        this.ready = true
+      })
+      // forziamo un update come ulteriore garanzia
+      this.$forceUpdate()
+    }
+  },
+
   computed: {
     isDocs () {
-      const currentPath = this.$page.path
-      //Check for tutorials so the default is docs
-      return !currentPath.includes("/tutorials")
+      const currentPath = (this.$page && this.$page.path) || ''
+      // Check for tutorials so the default is docs
+      return !currentPath.includes('/tutorials')
     },
 
+    // Non modifichiamo il themeConfig: calcoliamo una versione locale in modo sicuro
     version () {
-      const entando = this.$site.themeConfig.entando
+      const entando = (this.$site && this.$site.themeConfig && this.$site.themeConfig.entando) || {}
+      const currentPath = (this.$page && this.$page.path) || ''
 
-      const currentPath = this.$page.path
-      //Split on the path elements so we can deal with minor versions
-      let newVersion = currentPath;
+      // default candidate: entando.version se presente
+      let localVersion = entando.version || ''
+
+      if (!currentPath) return localVersion
+
+      // Extract top-level path segment (es. '/1.2/...' -> '1.2')
+      let newVersion = currentPath
       const index = newVersion.indexOf('/')
       if (index >= 0) {
-        newVersion = newVersion.split('/')[0];
+        newVersion = newVersion.split('/')[0]
       }
-      if (!newVersion.endsWith(entando.version)) {
-        //Relies on the nav consisting of a parent item with a child set of items, following the NavLinks design
-        const item = this.nav[0].items.find(item => {
-          return currentPath.startsWith(item.link);
-        })
-        entando.version = item ? item.text : ""
+
+      // Se non termina con la versione corrente, proviamo a trovare l'item corrispondente nelle nav
+      if (localVersion && !newVersion.endsWith(localVersion)) {
+        // safe access a this.nav[0] e items
+        const firstNav = (this.nav && this.nav[0]) || null
+        if (firstNav && Array.isArray(firstNav.items)) {
+          const match = firstNav.items.find(it => {
+            return currentPath.startsWith(it.link)
+          })
+          if (match && match.text) {
+            // preferiamo il testo dell'item trovato
+            localVersion = match.text
+          } else {
+            // altrimenti manteniamo quello del config (o vuoto)
+            localVersion = entando.version || ''
+          }
+        } else {
+          // fallback: mantieni entando.version o vuoto
+          localVersion = entando.version || ''
+        }
       }
-      return entando.version
+
+      return localVersion
     },
 
     nav () {
-      const entando = this.$site.themeConfig.entando
-      return this.isDocs ? entando.docs : entando.tutorials
+      const entando = (this.$site && this.$site.themeConfig && this.$site.themeConfig.entando) || {}
+      return this.isDocs ? (entando.docs || []) : (entando.tutorials || [])
     },
 
     links () {
@@ -68,13 +114,13 @@ export default {
           items: (link.items || []).map(resolveNavLinkItem)
         })
       })
-    },
+    }
   }
 }
 
-//Lifted from @theme/util.js which can't be loaded directly in a child theme.
+// helper (come in theme util)
 function resolveNavLinkItem (linkItem) {
-  return Object.assign(linkItem, {
+  return Object.assign({}, linkItem, {
     type: linkItem.items && linkItem.items.length ? 'links' : 'link'
   })
 }
@@ -127,5 +173,4 @@ function resolveNavLinkItem (linkItem) {
       &:hover, &.router-link-active
         margin-bottom -2px
         border-bottom 2px solid lighten($accentColor, 8%)
-
 </style>

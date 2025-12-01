@@ -94,7 +94,7 @@ module.exports = {
 				type: 'links',
 				items: [
 					{ text: 'Home', link: '/' },
-					{ text: 'Docs', link: '/villanova10/docs/' },
+					{ text: 'Docs', link: '/villanova09/docs/' },
 					{ text: 'Tutorials', link: '/villanova09/tutorials/' },
 					{ text: 'Forum', link: 'https://forum.villanova.ai/' },
 					//{ text: 'Slack', link: 'https://entandocommunity.slack.com/' },

@@ -1,7 +1,7 @@
 <!--Custom Entando implementation based on the standard NavLinks component minus the repo code-->
 <template>
   <nav
-      v-if="userLinks.length"
+      v-show="userLinks.length"
       class="nav-links"
   >
     <!-- user links -->

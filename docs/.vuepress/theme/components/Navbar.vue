@@ -46,17 +46,17 @@
 <!--      />-->
 <!--      <SearchBox v-else-if="$site.themeConfig.search !== false && $page.frontmatter.search !== false" />-->
 <!--CUSTOM END -->
-      <NavLinks class="can-hide" />
+      <NavLinks class="can-hide" :key="$route.fullPath" />
     </div>
     <!--CUSTOM START Add a custom Entando secondary nav bar with search-->
-    <div class="entando-navbar can-hide">
-        <SecondaryNavLinks/>
-        <AlgoliaSearchBox
-            v-if="isAlgoliaSearch"
-            :options="algolia"
-        />
-        <SearchBox v-else-if="$site.themeConfig.search !== false && $page.frontmatter.search !== false" />
-    </div>
+	<div class="entando-navbar can-hide" :key="$route.fullPath">
+		<SecondaryNavLinks :key="$route.fullPath" />
+		<AlgoliaSearchBox
+			v-if="isAlgoliaSearch"
+			:options="algolia"
+		/>
+		<SearchBox v-else-if="$site.themeConfig.search !== false && $page.frontmatter.search !== false" />
+	</div>
     <!--CUSTOM END-->
   </header>
 </template>
