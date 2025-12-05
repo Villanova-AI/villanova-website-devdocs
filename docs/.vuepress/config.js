@@ -141,7 +141,7 @@ module.exports = {
 			domain: "https://villanova.ai/",
 			fixpack: {
 				"villanova10": "Villanova 1.0.0",
-				"villanova09": "Villanova 0.9.0",
+				"villanova09": "v0.9.0",
 				
 			},
 			logoLink: "https://villanova.ai/",
