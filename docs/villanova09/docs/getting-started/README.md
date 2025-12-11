@@ -20,7 +20,7 @@ The following steps launch an Ubuntu VM via Multipass, install Kubernetes, and t
 
 2. Install Villanova into Kubernetes on Ubuntu using the [Villanova CLI](entando-cli.md):
 
-<EntandoCode> curl -sL "https://get.villanova.org" | VILLANOVA_RELEASE="{{ $site.themeConfig.entando.fixpack.villanova09 }}" bash
+<EntandoCode> curl -sL "https://raw.githubusercontent.com/Villanova-AI/villanova-cli/refs/heads/develop/get-villanova.sh" | VILLANOVA_RELEASE="{{ $site.themeConfig.entando.fixpack.villanova09 }}" bash
 </EntandoCode>
 
 3. The progress of the install is displayed on the console. Installation can take up to 10 minutes, depending on how long the Docker images take to download. The sequence of steps performed by the CLI is identical to the manual steps below. To better understand what the CLI does, review the manual steps.

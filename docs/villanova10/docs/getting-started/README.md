@@ -20,7 +20,7 @@ The following steps launch an Ubuntu VM via Multipass, install Kubernetes, and t
 
 2. Install Villanova into Kubernetes on Ubuntu using the [Villanova CLI](entando-cli.md):
 
-<EntandoCode> curl -sL "https://get.entando.org" | ENTANDO_RELEASE="{{ $site.themeConfig.entando.fixpack.v73 }}" bash
+<EntandoCode> curl -sL "https://raw.githubusercontent.com/Villanova-AI/villanova-cli/refs/heads/develop/get-villanova.sh" | VILLANOVA_RELEASE="{{ $site.themeConfig.entando.fixpack.villanova09 }}" bash
 </EntandoCode>
 
 3. The progress of the install is displayed on the console. Installation can take up to 10 minutes, depending on how long the Docker images take to download. The sequence of steps performed by the CLI is identical to the manual steps below. To better understand what the CLI does, review the manual steps.
@@ -139,7 +139,7 @@ To install Villanova, add the `Custom Resources`, create a `Namespace`, and conf
 #### 1. Create a Namespace
 
 ``` bash
-sudo kubectl create namespace Villanova
+sudo kubectl create namespace villanova
 ```
 ::: tip What are Namespaces?
 Kubernetes supports multiple virtual clusters backed by the same physical cluster. These virtual clusters are called [namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/). You can use namespaces to allocate resources and set CPU/memory limits for individual projects or teams.
@@ -159,12 +159,12 @@ From your Ubuntu shell:
 
 1. Install the cluster-scoped custom resource definition (CRD):
 
-<EntandoCode>sudo kubectl apply -f https://raw.githubusercontent.com/entando/entando-releases/{{ $site.themeConfig.entando.fixpack.v73 }}/dist/ge-1-1-6/namespace-scoped-deployment/cluster-resources.yaml
+<EntandoCode>sudo kubectl apply -f https://raw.githubusercontent.com/Villanova-AI/villanova-releases/{{ $site.themeConfig.entando.fixpack.villanova09 }}/dist/ge-1-1-6/namespace-scoped-deployment/cluster-resources.yaml
 </EntandoCode>
 
 2. Install the namespace-scoped custom resource:
 
-<EntandoCode>sudo kubectl apply -n entando -f https://raw.githubusercontent.com/entando/entando-releases/{{ $site.themeConfig.entando.fixpack.v73 }}/dist/ge-1-1-6/namespace-scoped-deployment/namespace-resources.yaml</EntandoCode>
+<EntandoCode>sudo kubectl apply -n villanova -f https://raw.githubusercontent.com/Villanova-AI/villanova-releases/{{ $site.themeConfig.entando.fixpack.villanova09 }}/dist/ge-1-1-6/namespace-scoped-deployment/namespace-resources.yaml</EntandoCode>
 
 #### 3. Configure Access to Your Cluster
 
@@ -191,7 +191,7 @@ Now that you've determined `ingressHostName`, use it to configure the Villanova 
 
 1. Download the template `entando-app.yaml`.
 
-<EntandoCode>curl -sLO "https://raw.githubusercontent.com/entando/entando-releases/{{ $site.themeConfig.entando.fixpack.v73 }}/dist/ge-1-1-6/samples/entando-app.yaml"</EntandoCode>
+<EntandoCode>curl -sLO "https://raw.githubusercontent.com/Villanova-AI/villanova-releases/{{ $site.themeConfig.entando.fixpack.villanova09 }}/dist/ge-1-1-6/samples/entando-app.yaml"</EntandoCode>
 
 2. Modify `entando-app.yaml` with the `ingressHostName` found in the previous step. Examples:
 - Windows machine: `ingressHostName`: quickstart.mshome.net
@@ -214,7 +214,7 @@ To customize the ingress path of a deployment, refer to the [Configure the Villa
 1. Deploy Villanova by applying `entando-app.yaml` to your namespace.
 
 ```sh
-sudo kubectl apply -f entando-app.yaml -n entando
+sudo kubectl apply -f entando-app.yaml -n villanova
 ```
 
 ---
@@ -222,12 +222,12 @@ sudo kubectl apply -f entando-app.yaml -n entando
 2. Use the `get pods --watch` command to observe Villanova starting up.
 
 ```sh
-sudo kubectl get pods -n entando --watch
+sudo kubectl get pods -n villanova --watch
 ```
 
 <details><summary>What does a successful startup look like?</summary>
 
-- The `entando-operator` and `Villanova-k8s-service` start when you apply the namespace resources above, so they should already be in `Running` status by the time you reach this point.
+- The `entando-operator` and `entando-k8s-service` start when you apply the namespace resources above, so they should already be in `Running` status by the time you reach this point.
 - When you apply the `entando-app.yaml`, the `quickstart-deployer` starts and kicks off a series of deployments, beginning with the Keycloak deployment via the `default-sso-in-namespace-deployer`.
 
 **Jobs / Deployments**
