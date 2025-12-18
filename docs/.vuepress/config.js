@@ -11,7 +11,7 @@ module.exports = {
 		'villanova09.js'
 		
 	],
-	base: '/villanova_developers/',
+	base: '/villanova-website-devdocs/',
 	head: [
 		['link', { rel: 'icon', href: 'theme/favicon.png' }],
 		['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
